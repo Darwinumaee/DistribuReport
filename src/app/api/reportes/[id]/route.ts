@@ -1,4 +1,5 @@
 // PATCH /api/reportes/[id] — Actualizar estado de un reporte (marcar como resuelto/pendiente)
+// Arquitectura: Next.js API Route → Prisma ORM → Supabase PostgreSQL
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 

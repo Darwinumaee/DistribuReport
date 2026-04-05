@@ -1,5 +1,8 @@
 // GET /api/reportes — Obtener todos los reportes (con filtros opcionales)
 // POST /api/reportes — Crear un nuevo reporte
+// DELETE /api/reportes — Eliminar un reporte por ID
+//
+// Arquitectura: Next.js API Route → Prisma ORM → Supabase PostgreSQL
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 
@@ -15,14 +18,14 @@ export async function GET(request: NextRequest) {
     const usuario = searchParams.get('usuario')
     const resuelto = searchParams.get('resuelto')
 
-    // Construir filtros dinámicamente (patrón de consulta distribuida)
+    // Construir filtros dinámicamente (consulta distribuida a PostgreSQL)
     const where: Record<string, unknown> = {}
     if (tipo && tipo !== 'Todos') where.tipo = tipo
     if (usuario) where.usuario = usuario
     if (resuelto === 'true') where.resuelto = true
     else if (resuelto === 'false') where.resuelto = false
 
-    // Consultar reportes — simulando consulta a BD distribuida (MongoDB Atlas)
+    // Consultar reportes — Supabase PostgreSQL distribuido globalmente
     const reportes = await db.report.findMany({
       where,
       orderBy: { createdAt: 'desc' },
@@ -75,7 +78,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Crear el reporte en la base de datos distribuida
+    // Crear el reporte en Supabase PostgreSQL (base de datos distribuida)
     const reporte = await db.report.create({
       data: {
         titulo: titulo.trim(),
