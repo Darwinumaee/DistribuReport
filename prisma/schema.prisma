@@ -1,0 +1,24 @@
+// DistribuReport - Sistema Distribuido de Reportes en Tiempo Real
+// Base de datos distribuida simulando MongoDB Atlas con Prisma/SQLite
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Modelo principal de Reportes
+model Report {
+  id          String   @id @default(cuid())
+  titulo      String   // Título del reporte (ej: "Accidente en Edificio A")
+  descripcion String   // Descripción detallada del incidente
+  tipo        String   // Tipo de evento: Emergencia, Tráfico, Evento, Alerta, Problema Técnico
+  usuario     String   // Nombre del usuario que crea el reporte
+  ubicacion   String?  // Ubicación opcional del incidente
+  resuelto    Boolean  @default(false) // Estado de resolución
+  createdAt   DateTime @default(now()) // Fecha de creación
+  updatedAt   DateTime @updatedAt    // Fecha de última actualización
+}
